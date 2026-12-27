@@ -19,11 +19,14 @@ MEASUREMENT_DURATION_MS = 20_000
 FREQ_DIVIDER = 1
 FREQ_HZ = machine.freq() // FREQ_DIVIDER
 
+# The loop 'wait_response' in pio_measure() takes two instructions per count.
+CYCLES_PER_COUNT = 2
+
 
 class Histogram:
     def __init__(self) -> None:
         self._histogram: dict[int, int] = {}
-        self._bin_width_s: float = 1 / FREQ_HZ
+        self._bin_width_s: float = CYCLES_PER_COUNT / FREQ_HZ
         self.total_count: int = 0
 
     def add(self, measured_time: int) -> None:
