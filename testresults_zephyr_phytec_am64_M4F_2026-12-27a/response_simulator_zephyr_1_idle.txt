@@ -1,0 +1,9 @@
+# Metadata
+bin_width_s: 8.0ns
+total_count: 163430
+
+# bin-index, time, count
+50 4.08e-07s 1
+42 3.44e-07s 1
+25 2.08e-07s 82130
+24 2.00e-07s 81298
